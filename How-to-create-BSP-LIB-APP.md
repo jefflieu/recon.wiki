@@ -1,3 +1,5 @@
+# FPGA-based embedded system 
+![FPGA Embedded System Design](https://i0.wp.com/blog.jayvee-store.com/wp-content/uploads/2017/04/FPGA-based-Embedded-Design-1-e1492215294838.png?ssl=1)
 This process applies to all versions of recon.
 Platform recon_0 is used as an example
 
