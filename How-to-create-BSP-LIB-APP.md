@@ -5,7 +5,13 @@ Platform recon_0 is used as an example
 
 # Create BSP
     sw/recon_0$ make generate_bsp
-This command can be used to create a fresh bsp or update the current bsp. This command looks for SOPCINFO file (which is the hardware description file) in the corresponding hw/recon_0 directory.
+This command can be used to create a fresh bsp or reset the current bsp. This command looks for SOPCINFO file (which is the hardware description file) in the corresponding hw/recon_0 directory.
+
+# Edit BSP
+
+# Update BSP
+    sw/recon_0$make update_bsp
+This command regenerate the  
 
 # Create LIB
 sw/recon_0$ make generate_lib
