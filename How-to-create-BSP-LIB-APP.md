@@ -16,13 +16,13 @@ You can change default settings of BSP using a GUI provided by Altera. After mak
 This command regenerates the BSP files without changing the BSP setting file itself.  
 
 # Create LIB
-sw/recon_0$ make generate_lib
+    sw/recon_0$ make generate_lib
 Library are our driver for our custom peripherals
 
 # Create APP
-sw/recon_0$ make generate_app APP_NAME=my_app
+    sw/recon_0$ make generate_app APP_NAME=my_app
 
 # Create Programming file
-sw/recon_0$ make pof APP_NAME=my_app BOARD_NAME=bemicro_max10
+    sw/recon_0$ make pof APP_NAME=my_app BOARD_NAME=bemicro_max10
 
 For other useful makes, type make help
