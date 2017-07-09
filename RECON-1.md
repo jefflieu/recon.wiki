@@ -7,3 +7,5 @@ Features:
 * 32 IO pins that supports PWM, Programmable Frequency, Interrupts   
 * Timer to support delay  
 * UART controller with programmable baudrate  
+
+    ![Recon-1](https://downloads.jayvee-store.com/blog/images/Recon1.png)
