@@ -1,0 +1,63 @@
+We use GCC to compile programs for NIOS2 from C/C++ codes. A standard C/C++ program has an entry point which is the main() function. To make it similar to other microcontroller platform, we are using:
+- setup() function 
+- loop() function
+These 2 programs are called in the main as following: 
+
+    int main()  
+{  
+  setup(); // called once  
+  while(1) {  
+    loop(); // repeatedly called  
+  }   
+    }    
+
+--------------------------------------------------------------------------------------------------------------------------  
+Frequency counter program
+setup:
+    
+void setup()  
+{  
+  /* Put your setup code here */  
+  /////////////////////////////////////////////////////////////////////////////////////////////////  
+  // Initialize variables  
+  freqCntr = 0;  
+  timerUp  = 0;  
+    
+  /////////////////////////////////////////////////////////////////////////////////////////////////  
+  // Bind Serial Object to UART_0 component by assigning the base address  
+  Serial.bind(UART_0_BASE);  
+    
+  /////////////////////////////////////////////////////////////////////////////////////////////////  
+  // Setup serial object with baudrate 115200  
+  Serial.begin(115200);  
+  
+  /////////////////////////////////////////////////////////////////////////////////////////////////
+  // Setup mode of Pins, we have INPUT, OUTPUT and OUTPWM modes  
+  pinMode(0,OUTPUT);  
+  pinMode(PWM_PIN,OUTPWM);  
+  setPWMPeriod(1000);  
+  analogWrite(PWM_PIN, 200);  
+  
+  //Note that we always have internal loopback at the pin  
+  //The pin input path is always available even if we set the pin as OUTPUT or OUTPWM  
+  //When the pin is set to INPUT mode, it will then turn off the driving buffer  
+  pinInterrupt(PWM_PIN,RISING_EDGE);  
+  
+  /////////////////////////////////////////////////////////////////////////////////////////////////  
+  // Setup Timer interrupt interval = 1000 ms (write 1000-1)  
+  recon_timer_irq_interval(999);  
+  
+  /////////////////////////////////////////////////////////////////////////////////////////////////  
+  // Enable timer, count down mode and continuous, i.e timer restarts after reaching the interval  
+  recon_timer_irq_mode(RECON_TIMER_MODE_COUNT_DOWN|RECON_TIMER_MODE_CONTINUOUS);
+  
+  /////////////////////////////////////////////////////////////////////////////////////////////////  
+  // Register Interrupts Service Routines (ISR)  
+  alt_irq_register(RECON_IO_0_IRQ, &freqCntr, (alt_isr_func) io_isr);  
+  alt_irq_register(RECON_TIMER_0_IRQ, &freqCntr, (alt_isr_func) timer_isr);  
+    
+  /////////////////////////////////////////////////////////////////////////////////////////////////  
+  // Print out a message  
+  Serial.print("Setup done\r\n");  
+}  
+
