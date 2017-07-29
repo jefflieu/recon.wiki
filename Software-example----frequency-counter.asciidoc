@@ -3,18 +3,20 @@ We use GCC to compile programs for NIOS2 from C/C++ codes. A standard C/C++ prog
 - loop() function
 These 2 programs are called in the main as following: 
 
-    int main()  
+[source, c]
+----
+int main()  
 {  
   setup(); // called once  
   while(1) {  
     loop(); // repeatedly called  
   }   
     }    
-
---------------------------------------------------------------------------------------------------------------------------  
+----
 Frequency counter program
 setup:
-    
+[source,c]
+----    
 void setup()  
 {  
   /* Put your setup code here */  
@@ -60,4 +62,59 @@ void setup()
   // Print out a message  
   Serial.print("Setup done\r\n");  
 }  
+----
 
+In the loop function:
+[source, c]
+----
+void loop()
+{
+  
+  /* Put your code that will be repeatedly call here */
+  /* timerUp is a variable set by interrupt service routines and cleared after we've get the frequency */
+  if (timerUp==1)
+    { 
+        Serial.print("Frequency is ");
+        Serial.println(frequency);
+        timerUp = 0;
+        digitalWrite(0, TOGGLE); // Just toggle the pin
+    }
+}
+----
+
+We need 2 interrupt service routines: one increments frequency counter every time the signal rising, the other tells us the interval of measurement (1 second) 
+[source, c]
+----
+/* 
+ * ISR that handles IO IRQ  
+ */
+void io_isr(void* freqCntr)
+{
+  ///////////////////////////////////////////////
+  //Read back which pin is interrupted
+  u32 pin = recon_io_rd32(IRQ_STATUS);
+  ///////////////////////////////////////////////
+  //Clear Interrupt 
+  recon_io_wr32(IRQ_STATUS,pin);
+  ///////////////////////////////////////////////
+  // On each interrupt, we increment the counter 
+  (*((u32*)freqCntr))++;
+}
+
+/**
+ * ISR that handles Timer Interrupt
+ */
+void timer_isr(void *context)
+{
+  //////////////////////////////////////////
+  // Clear Interrupt 
+  RECON_TIMER_STAT = RECON_TIMER_IRQ_BIT;
+  timerUp = 1;
+  //////////////////////////////////////////
+  // On each interrupt, we latch the current value of frequency counter 
+  // and reset the count
+  frequency = freqCntr;
+  freqCntr  = 0;
+}
+
+----
