@@ -9,3 +9,4 @@ This architecture enhances RECON-0 architecture with an ADC sequencer.
 - Timer to support delay
 - UART controller with configurable baudrate 
 - ADC sequencer that reads 9 analogue pins and on chip temperature sensor diode (TSD)
+![Recon-0analogue](http://blog.jayvee-store.com/wp-content/uploads/2017/12/recon_0a-1.png)
