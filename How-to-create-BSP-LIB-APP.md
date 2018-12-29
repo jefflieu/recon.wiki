@@ -26,16 +26,16 @@ Library are our driver for our custom peripherals
     sw/recon_0$ make generate_example EX_NAME=frequency_counter|adc_read
 
 # Create Programming file
-Different systems may have different flow to generate non-volatile memory programming file.    
+Different systems may have different flows to generate non-volatile memory programming file.    
 
     sw/recon_0$ make pof APP_NAME=my_app BOARD_NAME=bemicro_max10
 
-.pof or .jic file requires Quartus Programmer to process it and program the flash.    
+.pof or .jic file requires Quartus Programmer Software to process it and program the flash.    
 .pof file is used for programming MAX10 onchip flash.    
 .jic file is used for programming serial flash    
+
 serial flash can be programmed by nios2-flash-programmer software using .flash file  
 recon_1 project uses this flow   
-
     sw/recon_1$ make program-flash APP_NAME=<my_app> 
 
 This will generate .flash file from .elf file and download to the flash right after the fpga image.  
