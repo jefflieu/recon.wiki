@@ -22,6 +22,9 @@ Library are our driver for our custom peripherals
 # Create APP
     sw/recon_0$ make generate_app APP_NAME=my_app
 
+# Create example
+    sw/recon_0$ make generate_example EX_NAME=frequency_counter|adc_read
+
 # Create Programming file
 Different systems may have different flow to generate non-volatile memory programming file.    
 
