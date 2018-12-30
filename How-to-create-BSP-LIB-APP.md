@@ -31,7 +31,7 @@ Library are our driver for our custom peripherals
 # Create Programming file
 Different systems may have different flows to generate non-volatile memory programming file.    
 
-    sw/recon_0$ make pof APP_NAME=my_app BOARD_NAME=bemicro_max10
+    sw/recon_0$ make pof APP_NAME=my_app BOARD_NAME=bemicro_max10|max1000
 
 .pof or .jic file requires Quartus Programmer Software to process it and program the flash.    
 .pof file is used for programming MAX10 onchip flash.    
